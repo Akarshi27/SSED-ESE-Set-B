@@ -127,9 +127,4 @@ Open `http://localhost:8081`; backend is also exposed on `http://localhost:8080`
 - [ ] Grafana alert rule and evaluation-state screenshot.
 - [ ] README with exact URLs, commands and verification details.
 
-## Important limitations / examiner notes
 
-- The starter `MenuController` implements demo orders in memory and does not persist order records. The JDBC properties connect Spring Boot to MySQL, but the sample endpoints do not use database tables. Do not claim order persistence unless you implement it separately.
-- PVC binding depends on the cluster's default StorageClass. If no default StorageClass exists, the PVC may remain Pending; use a suitable StorageClass or document the environment limitation.
-- The dashboard's namespace label filter assumes Prometheus adds the configured `namespace` target label to scraped samples. Inspect actual labels in Prometheus and remove/adjust that selector if your setup differs.
-- Change all demonstration passwords before use. Kubernetes Secret manifests contain base64/clear text values in Git and are not a production secrets-management system.
