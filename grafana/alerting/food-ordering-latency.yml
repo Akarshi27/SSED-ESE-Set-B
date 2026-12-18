@@ -5,30 +5,30 @@ groups:
     folder: Food Ordering
     interval: 30s
     rules:
-      - uid: food-ordering-p95-latency
-        title: Food Ordering - High p95 API Latency
+      - uid: food-ordering-max-latency
+        title: Food Ordering - High Maximum API Latency
         condition: B
         data:
           - refId: A
             relativeTimeRange:
               from: 300
               to: 0
-            datasourceUid: prometheus
+            datasourceUid: bg7muv0xq6by8c
             model:
-              expr: histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{namespace="food-ordering"}[5m])))
+              expr: max(http_server_requests_seconds_max{namespace="food-ordering",uri!="/actuator/prometheus"})
               refId: A
           - refId: C
             relativeTimeRange:
               from: 300
               to: 0
-            datasourceUid: prometheus
+            datasourceUid: bg7muv0xq6by8c
             model:
               expr: sum(rate(http_server_requests_seconds_count{namespace="food-ordering"}[5m]))
               refId: C
           - refId: B
             datasourceUid: __expr__
             model:
-              expression: $A > 1 and $C > 0
+              expression: ($A > 1) && ($C > 0)
               refId: B
               type: math
               datasource:
@@ -38,7 +38,7 @@ groups:
         noDataState: NoData
         execErrState: Error
         annotations:
-          summary: 95th percentile HTTP latency is above 1 second while requests are present.
+          summary: Maximum HTTP response latency is above 1 second while requests are present.
           description: Check backend health, database latency, and request load.
         labels:
           severity: warning

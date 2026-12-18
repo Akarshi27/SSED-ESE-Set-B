@@ -166,7 +166,7 @@
                         "editorMode": "code",
                         "expr": "max(http_server_requests_seconds_max)",
                         "instant": false,
-                        "legendFormat": "p95",
+                        "legendFormat": "Maximum",
                         "range": true
                       },
                       "version": "v0"
@@ -182,7 +182,7 @@
           "description": "",
           "id": 2,
           "links": [],
-          "title": "HTTP p95 Response Latency",
+          "title": "HTTP Maximum Response Latency",
           "vizConfig": {
             "group": "timeseries",
             "kind": "VizConfig",
