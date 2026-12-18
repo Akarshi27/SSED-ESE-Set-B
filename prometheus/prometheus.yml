@@ -1,3 +1,4 @@
+
 global:
   scrape_interval: 15s
   evaluation_interval: 15s
@@ -10,8 +11,3 @@ scrape_configs:
         labels:
           application: food-ordering
           namespace: food-ordering
-
-  # Optional; requires kube-state-metrics to be installed in kube-system.
-  - job_name: kube-state-metrics
-    static_configs:
-      - targets: ["kube-state-metrics.kube-system.svc.cluster.local:8080"]
