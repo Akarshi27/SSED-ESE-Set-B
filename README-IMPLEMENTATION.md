@@ -21,9 +21,9 @@ Run from the repository root:
 
 ```bash
 docker login
-docker build -t YOUR_DOCKERHUB_USERNAME/food-ordering-backend:1.0 ./backend
+docker build -t YOUR_DOCKERHUB_USERNAME/food-ordering-backend:1.1 ./backend
 docker build -t YOUR_DOCKERHUB_USERNAME/food-ordering-frontend:1.0 ./frontend
-docker push YOUR_DOCKERHUB_USERNAME/food-ordering-backend:1.0
+docker push YOUR_DOCKERHUB_USERNAME/food-ordering-backend:1.1
 docker push YOUR_DOCKERHUB_USERNAME/food-ordering-frontend:1.0
 ```
 
@@ -46,7 +46,7 @@ kubectl rollout status deployment/backend -n food-ordering
 kubectl rollout status deployment/frontend -n food-ordering
 ```
 
-The frontend Service is NodePort `30080`; backend and MySQL are ClusterIP. For Minikube, use:
+The frontend Service is NodePort `30081`; backend and MySQL are ClusterIP. For Minikube, use:
 
 ```bash
 minikube service frontend -n food-ordering

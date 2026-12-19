@@ -20,6 +20,9 @@ spec:
           ports:
             - name: http
               containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: food-ordering-config
           env:
             - name: SPRING_DATASOURCE_URL
               value: jdbc:mysql://mysql.food-ordering.svc.cluster.local:3306/food
